@@ -1,4 +1,5 @@
 // Crie um contexto Socket.IO
+"use client"
 import { createContext, useContext, useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 
@@ -8,13 +9,15 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
   const [socket, setSocket] = useState<Socket | null>(null);
 
   useEffect(() => {
-    const socketInstance = io("wss://restaurante-api-wv3i.onrender.com", {
+    const socketInstance = io(process.env.NEXT_PUBLIC_APIURL, {
       transports: ["websocket"],
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
       withCredentials: true,
+      autoConnect: false
     });
 
+    socketInstance.connect();
     setSocket(socketInstance);
 
     return () => {

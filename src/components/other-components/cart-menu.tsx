@@ -22,7 +22,6 @@ const CartMenu = () => {
     cart,
     addToCart,
     removeFromCart,
-    clearCart,
     getTotalValue,
     submitOrder,
   } = useCart();
@@ -87,7 +86,7 @@ const CartMenu = () => {
         </SheetHeader>
         <div className="mt-4 space-y-4 flex-1 overflow-y-auto max-h-[470px] border-b-2">
           {cart.map((item) => (
-            <div className="flex items-center gap-4 p-2 border-b">
+            <div key={item.produtoId} className="flex items-center gap-4 p-2 border-b">
               <Image
                 src={item.produto.imagem}
                 alt={item.produto.nome}
@@ -95,7 +94,7 @@ const CartMenu = () => {
                 height={50}
                 className="rounded"
               />
-              <div key={item.produtoId} className="flex-1">
+              <div className="flex-1">
                 <p className="text-2xl font-semibold">{item.produto.nome}</p>
                 <div className="flex justify-between mt-2">
                   <p className="text-gray-600 font-medium text-lg">

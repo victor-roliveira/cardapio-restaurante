@@ -1,5 +1,5 @@
 import axios from "axios";
 
 export const api = axios.create({
-    baseURL: "https://restaurante-api-wv3i.onrender.com",
+    baseURL: process.env.NEXT_PUBLIC_APIURL,
 });

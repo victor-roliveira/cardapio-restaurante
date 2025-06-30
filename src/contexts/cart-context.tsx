@@ -6,7 +6,7 @@ import { createContext, useContext, useState } from "react";
 import { toast } from "sonner";
 import { io } from "socket.io-client";
 
-const socket = io("https://restaurante-api-wv3i.onrender.com", {
+const socket = io(process.env.NEXT_PUBLIC_APIURL, {
   transports: ["websocket", "polling"],
 });
 
@@ -79,6 +79,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       alert("O carrinho está vazio!");
       return;
     }
+    console.log("enviado")
 
     const pedido: Pedido = {
       mesaId,

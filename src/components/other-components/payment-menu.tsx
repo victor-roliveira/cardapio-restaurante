@@ -59,6 +59,25 @@ const PaymentMenu = () => {
     fetchPedidosPorConta();
   }, []);
 
+  useEffect(() => {
+    if (!socket) return;
+    const storedConta = localStorage.getItem("conta");
+    if (!storedConta) return;
+    const conta: Conta = JSON.parse(storedConta);
+    const contaId = conta.id;
+
+    const handleContaFechada = (data: { contaId: number }) => {
+      if (data.contaId == contaId) {
+            localStorage.removeItem("conta")
+      }
+    };
+
+    socket.on("contaFechada", handleContaFechada);
+    return () => {
+      socket.off("contaFechada", handleContaFechada);
+    };
+  }, [socket]);
+
   const requestPayment = async () => {
     setLoading(true);
 
@@ -74,6 +93,7 @@ const PaymentMenu = () => {
       const mesa: Mesa = JSON.parse(storedMesa);
       const conta: Conta = JSON.parse(storedConta);
 
+
       // Garantindo que a mesa no localStorage continue válida
       localStorage.setItem(
         "mesaSelecionada",
@@ -82,10 +102,14 @@ const PaymentMenu = () => {
 
       await new Promise((resolve) => setTimeout(resolve, 400));
 
+      const idConta = conta.id;
+      const donoConta = conta.donoConta
+      const numeroMesa = mesa.numero
+
       if (socket) {
         // Agora estamos passando mesa e conta como objetos completos
-        socket.emit("solicitandoConta", mesa, conta);
-
+        socket.emit("solicitandoConta",{ numeroMesa, idConta, donoConta});
+        console.log("solicitada")
         toast.success("Conta solicitada com sucesso!", { duration: 2000 });
         setTimeout(() => setSheetOpen(false), 5000);
       } else {
